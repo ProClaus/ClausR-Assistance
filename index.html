@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AskClaus — Academic & Professional Research Consulting</title>
+  <meta name="description" content="AskClaus — Mentorship + Research Consulting: Literature review, data collection, statistical analysis (SPSS, Excel), report writing & presentations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fbfcfd;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --brand-1:#0f6fff; /* primary blue */
+      --brand-2:#1fbf8f; /* teal */
+      --accent:#ffb020; /* warm accent */
+      --glass: rgba(255,255,255,0.7);
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#f4f7fb);color:#12202b;line-height:1.5}
+    a{color:var(--brand-1)}
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    /* Header */
+    header.site{background:linear-gradient(90deg,var(--brand-1),#3b82f6);color:white;padding:40px 0;border-bottom-left-radius:18px;border-bottom-right-radius:18px}
+    .brand{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--brand-2),var(--brand-1));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:20px;box-shadow:0 6px 18px rgba(12,40,80,0.18)}
+    h1.title{margin:0;font-size:28px;letter-spacing:-0.5px}
+    p.lead{margin:6px 0 0;color:rgba(255,255,255,0.92);max-width:820px}
+
+    /* Nav */
+    nav{display:flex;gap:16px;margin-top:18px}
+    .nav a{background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:8px;color:white;text-decoration:none;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start;margin-top:22px}
+    .hero .intro{background:var(--card);padding:26px;border-radius:12px;box-shadow:0 8px 30px rgba(12,40,80,0.06);}
+    .kpi{display:flex;gap:12px;margin-top:12px}
+    .kpi .item{flex:1;background:linear-gradient(180deg,#ffffff,#fbfbff);padding:14px;border-radius:10px;text-align:center}
+    .kpi .num{font-size:20px;font-weight:800;color:var(--brand-1)}
+
+    /* CTA */
+    .cta-row{display:flex;gap:12px;margin-top:14px}
+    .btn{background:var(--brand-1);color:white;padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn.alt{background:transparent;border:2px solid white;color:white}
+
+    /* Sections common */
+    section{margin-top:28px}
+    .section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .section-header h2{margin:0;color:var(--brand-1)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+
+    /* Services */
+    .service{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,40,80,0.04);transition:transform .28s ease,box-shadow .28s ease}
+    .service:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(12,40,80,0.08)}
+    .service .icon{font-size:24px;margin-bottom:8px}
+
+    /* Projects */
+    .project-card{background:linear-gradient(180deg,var(--card),#ffffff);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(12,40,80,0.06);transition:transform .25s ease}
+    .project-card:hover{transform:translateY(-8px)}
+    .project-card img{width:100%;height:200px;object-fit:cover;display:block}
+    .project-card .meta{padding:14px}
+    .project-card h3{margin:0 0 6px}
+    .project-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Workshops, testimonials */
+    .workshop{background:linear-gradient(90deg,#fff,#fbfcff);padding:16px;border-radius:10px;display:flex;gap:12px;align-items:center}
+    .testimonial{background:linear-gradient(180deg,#fff,#fbfbff);padding:16px;border-radius:10px}
+
+    /* FAQ */
+    .faq-item{border-radius:10px;padding:12px;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+    .faq-q{font-weight:700;cursor:pointer}
+    .faq-a{display:none;padding-top:8px;color:var(--muted)}
+
+    /* Contact */
+    .contact-card{background:linear-gradient(180deg,#ffffff,#ffffff);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(12,40,80,0.06)}
+    .contact-list{list-style:none;padding:0;margin:0}
+    .contact-list li{margin-bottom:8px}
+
+    /* Footer */
+    footer{margin-top:36px;padding:30px 0;color:var(--muted);text-align:center}
+
+    /* subtle animations */
+    .fade-up{opacity:0;transform:translateY(8px);animation:fadeUp .7s ease forwards}
+    .stagger-1{animation-delay:0.05s}.stagger-2{animation-delay:0.12s}.stagger-3{animation-delay:0.18s}.stagger-4{animation-delay:0.24s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    /* Responsive tweaks */
+    @media(max-width:980px){.hero{grid-template-columns:1fr;}.kpi{flex-direction:column}.nav{flex-wrap:wrap}}
+
+    /* small helper */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;background:linear-gradient(90deg,var(--brand-2),var(--brand-1));color:white;padding:6px 10px;border-radius:999px;font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <div class="brand fade-up">
+        <div class="logo">AC</div>
+        <div>
+          <h1 class="title">AskClaus — Academic & Professional Research Consulting</h1>
+          <p class="lead">Mentorship & capacity-building in research: Literature reviews, data collection, SPSS & Excel analysis, report writing and presentations. Founded 2025.</p>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="#services">Services</a>
+            <a href="#projects">Portfolio</a>
+            <a href="#workshops">Workshops</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO / Intro -->
+    <section class="hero">
+      <div class="intro fade-up stagger-1">
+        <h2>Professional research support for students & early-career professionals</h2>
+        <p class="muted">From designing robust research questions to producing compelling presentations — AskClaus helps you complete high-quality research projects with methodological rigor and clarity.</p>
+
+        <div class="kpi" style="margin-top:18px">
+          <div class="item">
+            <div class="num">2025</div>
+            <div class="muted">Year founded</div>
+          </div>
+          <div class="item">
+            <div class="num">SPSS • Excel</div>
+            <div class="muted">Primary tools</div>
+          </div>
+          <div class="item">
+            <div class="num">Mentorship</div>
+            <div class="muted">1-on-1 & Groups</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn" href="mailto:clauscampusbiz.cuea@gmail.com?subject=Request%20for%20Consultation">Request Consultation</a>
+          <a class="btn" href="#projects" style="background:var(--accent);color:#0b1220">View Portfolio</a>
+        </div>
+
+        <p style="margin-top:14px;color:var(--muted)">Prefer a price estimate? <strong>Send a request for a quotation</strong> via the contact form or email and we'll respond with a tailored package.</p>
+      </div>
+
+      <aside class="contact-card fade-up stagger-2">
+        <h3>Quick Contact</h3>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:clauscampusbiz.cuea@gmail.com">clauscampusbiz.cuea@gmail.com</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+254701114562">+254 701 114 562</a></li>
+          <li><strong>Location:</strong> Kenya</li>
+          <li><strong>Availability:</strong> Mentorship, paid consulting & workshops</li>
+        </ul>
+        <p style="margin-top:14px;color:var(--muted)">Download our <a href="#resources">starter checklist</a> for research projects.</p>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="fade-up stagger-3">
+      <div class="section-header"><h2>Services</h2><div class="muted">(icons to help scanning)</div></div>
+      <div class="grid">
+        <div class="service">
+          <div class="icon">📚</div>
+          <h3>Literature Review</h3>
+          <p class="muted">Systematic & narrative reviews, reference management (Mendeley/Zotero), synthesis frameworks and annotated bibliographies.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">🧭</div>
+          <h3>Research Design</h3>
+          <p class="muted">Formulating research questions, sampling strategy, ethics considerations and mixed-methods planning.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">📝</div>
+          <h3>Data Collection</h3>
+          <p class="muted">Survey design, Kobo/Google Forms setup, interviewer training and data quality checks.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">📊</div>
+          <h3>Statistical Analysis</h3>
+          <p class="muted">SPSS and Excel-based analysis: descriptive stats, bivariate tests, regression models, and clean reproducible outputs.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">📈</div>
+          <h3>Data Visualization</h3>
+          <p class="muted">Clear charts and tables for reports and presentations that communicate findings to technical and non-technical audiences.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">🖋️</div>
+          <h3>Report Writing & Editing</h3>
+          <p class="muted">Drafting, editing, and formatting academic reports, policy briefs, and manuscripts ready for submission.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">🎤</div>
+          <h3>Presentation Coaching</h3>
+          <p class="muted">Slide design, storytelling with data, and rehearsal support for conferences and defenses.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon">🤝</div>
+          <h3>Mentorship Programs</h3>
+          <p class="muted">Structured peer-learning groups and one-on-one mentorship to build lasting research capacity.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS -->
+    <section id="projects" class="fade-up stagger-4">
+      <div class="section-header"><h2>Portfolio — Sample Projects</h2><div class="muted">Placeholder projects (replace images & text with your real case studies)</div></div>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <img src="https://via.placeholder.com/900x400?text=Project+1+-+Literature+Review" alt="Project 1"/>
+          <div class="meta">
+            <h3>Improving Student Retention — Literature Synthesis</h3>
+            <p class="muted">A systematic review of interventions improving university retention. Role: lead reviewer & synthesis author. (Replace with your project brief)</p>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <img src="https://via.placeholder.com/900x400?text=Project+2+-+Survey+Design" alt="Project 2"/>
+          <div class="meta">
+            <h3>Graduate Outcomes Survey — National sample</h3>
+            <p class="muted">Survey design and data collection oversight for a 1,200 respondent study. Role: survey design and QA.</p>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <img src="https://via.placeholder.com/900x400?text=Project+3+-+SPSS+Analysis" alt="Project 3"/>
+          <div class="meta">
+            <h3>Determinants of Job Placement — Quantitative Analysis</h3>
+            <p class="muted">SPSS-based regression analysis and visualization of factors predicting job placement among recent graduates.</p>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <img src="https://via.placeholder.com/900x400?text=Project+4+-+Presentation" alt="Project 4"/>
+          <div class="meta">
+            <h3>Conference Presentation Package</h3>
+            <p class="muted">Full slide deck, speaker notes and poster design for a national education conference.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- WORKSHOPS & TRAININGS -->
+    <section id="workshops">
+      <div class="section-header"><h2>Workshops & Trainings</h2><div class="muted">Static schedule — update manually when you have new events</div></div>
+
+      <div class="grid">
+        <div class="workshop">
+          <div style="flex:1">
+            <h3>Monthly Data Skills Bootcamp</h3>
+            <p class="muted">Intro to SPSS & Excel data cleaning, 2-day intensive. Ideal for thesis students.</p>
+            <p class="muted"><strong>Next date:</strong> TBD</p>
+          </div>
+          <div><button class="btn">Register</button></div>
+        </div>
+
+        <div class="workshop">
+          <div style="flex:1">
+            <h3>Literature Review Masterclass</h3>
+            <p class="muted">How to build a search strategy, manage references and write a high-quality literature chapter.</p>
+            <p class="muted"><strong>Mode:</strong> Hybrid (online + in-person)</p>
+          </div>
+          <div><button class="btn">Register</button></div>
+        </div>
+
+        <div class="workshop">
+          <div style="flex:1">
+            <h3>Presentation & Defense Prep</h3>
+            <p class="muted">Storytelling with data, slide design and mock defenses with feedback.</p>
+          </div>
+          <div><button class="btn">Register</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS & RESOURCES -->
+    <section id="resources">
+      <div class="section-header"><h2>Tools & Resources</h2><div class="muted">Quick resources to support your research</div></div>
+      <div class="grid">
+        <div class="service">
+          <h3>SPSS Templates</h3>
+          <p class="muted">Clean templates for common analyses and reproducible workflows.</p>
+          <p><a href="#">Download (placeholder)</a></p>
+        </div>
+        <div class="service">
+          <h3>Literature Review Checklist</h3>
+          <p class="muted">Step-by-step checklist to keep your review systematic and focused.</p>
+          <p><a href="#">Download (placeholder)</a></p>
+        </div>
+        <div class="service">
+          <h3>Presentation Slide Pack</h3>
+          <p class="muted">Professional slide templates for academic presentations and defenses.</p>
+          <p><a href="#">Download (placeholder)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <div class="section-header"><h2>Client & Mentee Feedback</h2><div class="muted">Real words from people we've supported (placeholders)</div></div>
+      <div class="grid">
+        <div class="testimonial">
+          <p><strong>Mary K., MSc Student</strong></p>
+          <p class="muted">"AskClaus helped me restructure my entire literature review. My supervisor noticed the difference — my chapter was accepted with minimal revisions."</p>
+        </div>
+        <div class="testimonial">
+          <p><strong>David N., Research Assistant</strong></p>
+          <p class="muted">"The SPSS workshop was practical and clear. I left with a clean dataset and clear analysis plan."</p>
+        </div>
+        <div class="testimonial">
+          <p><strong>Sylvia P., Lecturer</strong></p>
+          <p class="muted">"Presentation coaching transformed our department's approach to conference talks."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-header"><h2>Frequently Asked Questions</h2><div class="muted">Questions students and clients often ask</div></div>
+      <div class="grid">
+        <div class="faq-item">
+          <div class="faq-q">Do you help with PhD proposals?</div>
+          <div class="faq-a">Yes. We provide structured proposal support, including literature mapping, methodology design and proposal editing.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What software do you use for analysis?</div>
+          <div class="faq-a">Primarily SPSS and Excel. We also support data cleaning workflows that can be exported to R or Stata on request.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How long does a consultation take?</div>
+          <div class="faq-a">Typical initial consultations are 30–60 minutes. Project timelines depend on scope — we will propose a schedule after an initial scoping call.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I get pricing?</div>
+          <div class="faq-a">Please <strong>send a request for a quotation</strong> via email or the contact form with project details and we'll respond with a tailored estimate.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header"><h2>Contact</h2><div class="muted">Reach out to begin a conversation or request a quotation</div></div>
+
+      <div class="grid">
+        <div class="contact-card">
+          <h3>Contact Details</h3>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> <a href="mailto:clauscampusbiz.cuea@gmail.com">clauscampusbiz.cuea@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+254701114562">+254 701 114 562</a></li>
+            <li><strong>Brand:</strong> AskClaus</li>
+            <li><strong>Founded:</strong> 2025</li>
+          </ul>
+          <p style="margin-top:12px;color:var(--muted)">Or send a structured request for a quotation: include (1) Project type, (2) Expected duration, (3) Any sample data or documents, (4) Preferred timeline.</p>
+        </div>
+
+        <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(12,40,80,0.06)">
+          <h3>Quick Contact Form</h3>
+          <form action="mailto:clauscampusbiz.cuea@gmail.com" method="post" enctype="text/plain">
+            <label style="display:block;margin-bottom:8px"><small class="muted">Your name</small><br><input type="text" name="Name" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7" required></label>
+            <label style="display:block;margin-bottom:8px"><small class="muted">Email</small><br><input type="email" name="Email" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7" required></label>
+            <label style="display:block;margin-bottom:8px"><small class="muted">Project summary</small><br><textarea name="Project" rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7" required></textarea></label>
+            <div style="display:flex;gap:8px;align-items:center"><button class="btn" type="submit">Send Request</button><div style="color:var(--muted);font-size:13px">Or email directly</div></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>AskClaus — Academic & Professional Research Consulting | &copy; 2025</p>
+        <p class="muted">Built for students & early-career professionals. Email: <a href="mailto:clauscampusbiz.cuea@gmail.com">clauscampusbiz.cuea@gmail.com</a> • Phone: <a href="tel:+254701114562">+254 701 114 562</a></p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // fade-in triggers
+    document.addEventListener('DOMContentLoaded',()=>{
+      document.querySelectorAll('.fade-up').forEach(el=>{el.classList.add('visible')});
+      // FAQ toggle
+      document.querySelectorAll('.faq-q').forEach(q=>{
+        q.addEventListener('click',()=>{
+          const a=q.nextElementSibling;
+          if(!a) return;
+          const isOpen=a.style.display==='block';
+          document.querySelectorAll('.faq-a').forEach(x=>x.style.display='none');
+          a.style.display=isOpen? 'none':'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
